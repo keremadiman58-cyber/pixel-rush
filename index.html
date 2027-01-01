@@ -18,6 +18,8 @@
     .modal{display:none;position:fixed;inset:0;background:#050814eF;z-index:5;padding:18px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}.gamebox{width:min(680px,100%);background:#111a2e;border:1px solid #ffffff25;border-radius:22px;padding:22px;box-shadow:0 25px 90px #0009}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:12px}.gamehead h2{margin:0}.close{background:#ffffff12;color:white;border:1px solid #ffffff22;border-radius:10px;padding:8px 12px}.gamearea{margin-top:18px;min-height:280px;background:#080e1d;border:1px solid #ffffff15;border-radius:16px;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}.bigbtn{border:0;border-radius:14px;padding:16px 24px;background:var(--cyan);color:#06131c;font-weight:900}.hint{color:var(--muted);font-size:.9rem}.result{font-size:2rem;font-weight:900;margin:10px}.arena{width:100%;height:280px;position:relative;background:linear-gradient(#10243a,#0b1428);border-radius:12px;overflow:hidden}.ground{position:absolute;bottom:30px;left:0;width:100%;height:3px;background:#50e5dc}.runner{position:absolute;bottom:33px;left:65px;width:32px;height:42px;border-radius:8px;background:linear-gradient(145deg,#b9a2ff,#7a68ef);box-shadow:0 0 20px #9b7bff88}.obstacle{position:absolute;bottom:33px;right:-30px;width:24px;height:35px;background:#ff709e;border-radius:5px}.score{position:absolute;top:12px;left:14px;color:#dce8ff;font-weight:800}.dodge-player{position:absolute;width:34px;height:34px;border-radius:9px;background:var(--cyan);box-shadow:0 0 20px #45e0df88;left:50%;top:75%}.fall{position:absolute;width:20px;height:20px;border-radius:5px;background:#ff6c9e;top:-24px}
     footer{text-align:center;color:#71809e;font-size:.8rem;padding:25px 0 38px;border-top:1px solid #ffffff12}
     @media(max-width:760px){.games{grid-template-columns:1fr}.hero{padding-top:44px}.art{height:125px}.section-head{align-items:start;gap:10px;flex-direction:column}}
+    .stage{width:100%}.arena{touch-action:none;user-select:none}.msg{position:absolute;top:38%;left:7%;right:7%;font-weight:800;pointer-events:none;z-index:2}.score{z-index:2}#ctl{margin-top:10px;touch-action:none;user-select:none}#btn{margin-top:12px}.top{list-style:none;padding:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.top li{border:1px solid #ffffff18;border-radius:99px;padding:6px 12px;font-size:.85rem}
+    .power{position:absolute;width:24px;font-size:1.3rem;top:-24px}.balloon{position:absolute;width:44px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.4rem}.pads{display:grid;grid-template-columns:repeat(2,100px);gap:10px;justify-content:center;padding-top:50px}.pads button{height:95px;border:0;border-radius:16px;opacity:.4;font-weight:900}.pads button.lit{opacity:1}.target{position:absolute;display:grid;place-items:center;line-height:1}
   </style>
 </head>
 <body>
@@ -27,52 +29,138 @@
       <div class="eyebrow">OYNA · EĞLEN · REKOR KIR</div>
       <h1>Reflekslerini<br>test etmeye hazır mısın?</h1>
       <p>Kısa bir mola ver, en sevdiğin mini oyunu seç ve kendi rekorunu geç. Ücretsiz, hızlı ve üyelik gerektirmez.</p>
-      <div class="stats"><div class="pill">✦ 3 ücretsiz oyun</div><div class="pill">⚡ Anında başla</div><div class="pill">◉ Çevrimdışı oynanabilir</div></div>
+      <div class="stats"><div class="pill">✦ 6 ücretsiz oyun</div><div class="pill">⚡ Anında başla</div><div class="pill">◉ Çevrimdışı oynanabilir</div></div>
     </section>
     <div class="section-head"><h2>Oyun koleksiyonu</h2><span>Bir oyun seç ve başla →</span></div>
     <main class="games">
       <article class="card"><div class="art reflex">⚡</div><h3>Refleks Testi</h3><p>Renk değiştiği anda tıkla. Tepki süreni milisaniye cinsinden ölç!</p><button class="play" onclick="openGame('reflex')">OYNA</button></article>
-      <article class="card"><div class="art jump">🟦</div><h3>Sonsuz Zıplama</h3><p>Engellerin üzerinden atla, mümkün olduğunca uzun süre hayatta kal.</p><button class="play" onclick="openGame('jump')">OYNA</button></article>
+      <article class="card"><div class="art jump">🟦</div><h3>Sonsuz Zıplama</h3><p>Engellerin üstünden atla, altından eğil. Gittikçe hızlanır!</p><button class="play" onclick="openGame('jump')">OYNA</button></article>
       <article class="card"><div class="art dodge">💠</div><h3>Engellerden Kaç</h3><p>Sağa sola hareket et, yukarıdan gelen engellere yakalanma.</p><button class="play" onclick="openGame('dodge')">OYNA</button></article>
+      <article class="card"><div class="art reflex">🎈</div><h3>Balon Patlatma</h3><p>Balonun üstündeki harfe bas ve kaçmadan patlat.</p><button class="play" onclick="openGame('balloon')">OYNA</button></article>
+      <article class="card"><div class="art jump">🧠</div><h3>Hafıza Sırası</h3><p>Renklerin sırasını aklında tut, her turda bir adım uzasın.</p><button class="play" onclick="openGame('memory')">OYNA</button></article>
+      <article class="card"><div class="art dodge">🎯</div><h3>Hedef Avı</h3><p>30 saniyede küçülen hedefleri vur.</p><button class="play" onclick="openGame('target')">OYNA</button></article>
     </main>
     <footer>PIXEL RUSH · İlk web projem · İnternet bağlantısı gerektirmez (ilk dosyalar cihazına indikten sonra).</footer>
   </div>
 
   <div class="modal" id="modal"><div class="gamebox"><div class="gamehead"><h2 id="gameTitle">Oyun</h2><button class="close" onclick="closeGame()">Kapat ✕</button></div><div class="gamearea" id="gameArea"></div></div></div>
 <script>
-const modal=document.getElementById('modal'), area=document.getElementById('gameArea'), title=document.getElementById('gameTitle');
+const modal=document.getElementById('modal'),area=document.getElementById('gameArea'),title=document.getElementById('gameTitle');
+const $=id=>document.getElementById(id), rnd=(a,b)=>a+Math.random()*(b-a);
 let cleanup=()=>{};
-function openGame(which){modal.classList.add('show');cleanup();if(which==='reflex')reflex();if(which==='jump')jump();if(which==='dodge')dodge();}
-function closeGame(){cleanup();modal.classList.remove('show');}
+function openGame(which,go){
+  cleanup();modal.classList.add('show');area.style.background='';
+  const life=new AbortController(),timers=[];let raf,live=true;
+  cleanup=()=>{live=false;life.abort();timers.forEach(clearTimeout);cancelAnimationFrame(raf)};
+  const g=GAMES[which];title.textContent=g.name;
+  area.innerHTML=`<div class="stage"><div class="arena" id="ar"><div class="score" id="sc"></div><div class="msg" id="msg">${g.hint}</div></div><div id="ctl"></div><button class="bigbtn" id="btn">BAŞLAT</button><ol class="top" id="top"></ol></div>`;
+  const ar=$('ar'),btn=$('btn');
+  const api={ar,ctl:$('ctl'),
+    on:(t,type,fn)=>t.addEventListener(type,fn,{signal:life.signal}),
+    after:(ms,fn)=>timers.push(setTimeout(()=>live&&fn(),ms)),
+    text:t=>$('sc').textContent=t, msg:t=>$('msg').textContent=t,
+    loop(fn){let last=performance.now();const f=now=>{if(!live)return;const dt=Math.max(0,Math.min((now-last)/16.7,2));last=now;fn(dt,now);if(live)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)},
+    add(cls,txt=''){const e=document.createElement('div');e.className=cls;e.textContent=txt;ar.appendChild(e);return e},
+    end(score,text){cleanup();if(score!==null)save(which,score);showTop(which);$('msg').textContent=text;btn.hidden=false;btn.textContent='TEKRAR OYNA'}
+  };
+  btn.onclick=()=>openGame(which,true);
+  showTop(which);
+  if(go){btn.hidden=true;api.msg('');g.run(api)}
+}
+function closeGame(){cleanup();modal.classList.remove('show')}
 modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
-function reflex(){
- title.textContent='⚡ Refleks Testi';let state='ready',start=0,timer;
- area.innerHTML='<div><div class="result">Hazır mısın?</div><p class="hint">Başlat düğmesine bas. Alan yeşile dönünce hemen tıkla.</p><button class="bigbtn" id="go">BAŞLAT</button><p class="hint" id="msg"></p></div>';
- const go=document.getElementById('go'),msg=document.getElementById('msg');
- go.onclick=()=>{if(state==='waiting')return;state='waiting';area.style.background='#9d294e';go.textContent='BEKLE...';msg.textContent='Yeşil olmasını bekle!';let delay=1200+Math.random()*3000;timer=setTimeout(()=>{state='now';start=performance.now();area.style.background='#087b55';go.textContent='ŞİMDİ TIKLA!';msg.textContent='';},delay)};
- area.onclick=e=>{if(e.target===go&&state==='waiting')return;if(e.target===go&&state==='now'){let ms=Math.round(performance.now()-start);state='done';area.style.background='#080e1d';go.textContent='TEKRAR DENE';msg.textContent='Tepki süren: '+ms+' ms';go.onclick=()=>reflex();}else if(state==='now'){let ms=Math.round(performance.now()-start);state='done';area.style.background='#080e1d';go.textContent='TEKRAR DENE';msg.textContent='Tepki süren: '+ms+' ms';go.onclick=()=>reflex();}else if(state==='waiting'){clearTimeout(timer);state='done';area.style.background='#080e1d';msg.textContent='Erken tıkladın! Tekrar dene.';go.textContent='TEKRAR DENE';go.onclick=()=>reflex();}};
- cleanup=()=>{clearTimeout(timer);area.onclick=null};
-}
-function jump(){
- title.textContent='🟦 Sonsuz Zıplama';
- area.innerHTML='<div class="arena" id="arena"><div class="score" id="score">SKOR: 0</div><div class="runner" id="runner"></div><div class="ground"></div><div class="obstacle" id="obs"></div></div><p class="hint">Boşluk, ↑ veya ekrana dokun: zıpla. Çarparsan oyun biter.</p><button class="bigbtn" id="startJump">BAŞLAT</button>';
- const runner=document.getElementById('runner'),obs=document.getElementById('obs'),scoreEl=document.getElementById('score'),btn=document.getElementById('startJump');let y=0,vy=0,active=false,score=0,x=100,raf;
- function hop(){if(active&&y===0)vy=12}
- function key(e){if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();hop()}}
- document.addEventListener('keydown',key);area.addEventListener('pointerdown',hop);
- btn.onclick=()=>{if(active)return;active=true;btn.textContent='OYNANIYOR';let last=performance.now();function frame(now){if(!active)return;let dt=Math.min((now-last)/16,2);last=now;y+=vy*dt;vy-=.65*dt;if(y<0){y=0;vy=0}x-=5*dt;if(x< -30){x=area.clientWidth+Math.random()*180;score+=10}runner.style.transform=`translateY(${-y}px)`;obs.style.left=x+'px';obs.style.right='auto';scoreEl.textContent='SKOR: '+score;if(x<100&&x>65&&y<27){active=false;btn.textContent='TEKRAR BAŞLAT';scoreEl.textContent='OYUN BİTTİ · SKOR: '+score;return}raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame)};
- cleanup=()=>{active=false;cancelAnimationFrame(raf);document.removeEventListener('keydown',key);area.removeEventListener('pointerdown',hop)};
-}
-function dodge(){
- title.textContent='💠 Engellerden Kaç';
- area.innerHTML='<div class="arena" id="dodgeArena"><div class="score" id="dodgeScore">SKOR: 0</div><div class="dodge-player" id="player"></div></div><p class="hint">A / D veya ← / → tuşlarıyla hareket et. Telefonda ekrana dokunup sürükle.</p><button class="bigbtn" id="dodgeStart">BAŞLAT</button>';
- const ar=document.getElementById('dodgeArena'),p=document.getElementById('player'),s=document.getElementById('dodgeScore'),b=document.getElementById('dodgeStart');let px=50,items=[],active=false,score=0,raf,last=0,spawn=0,keys={};
- function keydown(e){keys[e.key.toLowerCase()]=true}function keyup(e){keys[e.key.toLowerCase()]=false}
- document.addEventListener('keydown',keydown);document.addEventListener('keyup',keyup);
- ar.addEventListener('pointermove',e=>{if(e.buttons){let r=ar.getBoundingClientRect();px=(e.clientX-r.left)/r.width*100}});
- b.onclick=()=>{if(active)return;active=true;b.textContent='OYNANIYOR';function frame(t){if(!active)return;let dt=Math.min((t-last)/16||1,2);last=t;score++;if(keys.a||keys.arrowleft)px-=1.1*dt;if(keys.d||keys.arrowright)px+=1.1*dt;px=Math.max(5,Math.min(95,px));p.style.left=px+'%';spawn+=dt;if(spawn>38){spawn=0;let el=document.createElement('div');el.className='fall';el.style.left=(Math.random()*90+5)+'%';ar.appendChild(el);items.push({el,y:-24,x:parseFloat(el.style.left)})}for(let i=items.length-1;i>=0;i--){let o=items[i];o.y+=3.1*dt;o.el.style.top=o.y+'px';if(o.y>ar.clientHeight){o.el.remove();items.splice(i,1);continue}if(o.y>ar.clientHeight*.72&&o.y<ar.clientHeight*.72+30&&Math.abs(o.x-px)<7){active=false;b.textContent='TEKRAR BAŞLAT';s.textContent='OYUN BİTTİ · SKOR: '+score;return}}s.textContent='SKOR: '+score;raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame)};
- cleanup=()=>{active=false;cancelAnimationFrame(raf);document.removeEventListener('keydown',keydown);document.removeEventListener('keyup',keyup);items.forEach(o=>o.el.remove())};
-}
+const memory={};
+function scores(k){try{return JSON.parse(localStorage.getItem('pr-'+k))||memory[k]||[]}catch{return memory[k]||[]}}
+function save(k,v){const s=[...scores(k),v].sort((a,b)=>k==='reflex'?a-b:b-a).slice(0,3);memory[k]=s;try{localStorage.setItem('pr-'+k,JSON.stringify(s))}catch{}}
+function showTop(k){const s=scores(k);$('top').innerHTML=[0,1,2].map(i=>`<li>${['🥇','🥈','🥉'][i]} ${s[i]===undefined?'—':s[i]+(k==='reflex'?' ms':' puan')}</li>`).join('')}
+
+const GAMES={
+reflex:{name:'⚡ Refleks Testi',hint:'Alan yeşil olunca tıkla veya Boşluk tuşuna bas. Erken basarsan yanarsın.',run(a){
+  let start=0;a.ar.style.background='#9d294e';a.msg('Bekle...');
+  a.after(rnd(1500,4500),()=>{start=performance.now();a.ar.style.background='#087b55';a.msg('ŞİMDİ!')});
+  const hit=()=>{if(!start){a.ar.style.background='#5a1420';a.end(null,'🔥 Yandın! Erken bastın.')}else{const ms=Math.round(performance.now()-start);a.end(ms,'Tepki süren: '+ms+' ms')}};
+  a.on(a.ar,'pointerdown',hit);
+  a.on(document,'keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)hit()}});
+}},
+jump:{name:'🟦 Sonsuz Zıplama',hint:'Boşluk veya ↑ ile zıpla, ↓ ile eğil. Pembe engelin üstünden atla, sarının altından eğilerek geç.',run(a){
+  a.add('ground');const p=a.add('runner'),o=a.add('obstacle');
+  let y=0,vy=0,duck=false,x=a.ar.clientWidth+250,high=false,n=0;
+  const hop=()=>{if(y===0&&!duck)vy=12};
+  a.ctl.innerHTML='<button class="close" id="up">ZIPLA</button> <button class="close" id="down">EĞİL (basılı tut)</button>';
+  a.on($('up'),'pointerdown',hop);a.on($('down'),'pointerdown',()=>duck=true);
+  ['pointerup','pointercancel'].forEach(t=>a.on(window,t,()=>duck=false));
+  a.on(document,'keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();hop()}if(e.code==='ArrowDown'){e.preventDefault();duck=true}});
+  a.on(document,'keyup',e=>{if(e.code==='ArrowDown')duck=false});
+  a.loop(dt=>{
+    y+=vy*dt;vy-=.65*dt;if(y<=0){y=0;vy=0}
+    x-=Math.min(11,4.5+n*.2)*dt;
+    if(x<-30){n++;x=a.ar.clientWidth+rnd(40,Math.max(80,260-n*8));high=n>2&&Math.random()<.45}
+    const h=duck?22:42,oy=high?28:0,oh=high?60:35;
+    p.style.height=h+'px';p.style.transform=`translateY(${-y}px)`;
+    o.style.left=x+'px';o.style.height=oh+'px';o.style.bottom=(33+oy)+'px';o.style.background=high?'#ffc857':'#ff709e';
+    a.text('SKOR: '+n*10);
+    if(x<97&&x+24>65&&y<oy+oh&&y+h>oy)a.end(n*10,'Oyun bitti! Skorun: '+n*10);
+  });
+}},
+dodge:{name:'💠 Engellerden Kaç',hint:'← → veya A / D ile kaç (telefonda sürükle). 🛡️ bir çarpmayı korur, ⏳ yavaşlatır, 💣 ekranı temizler.',run(a){
+  const p=a.add('dodge-player'),items=[],keys={};
+  let px=50,t=0,spawn=0,gift=0,shield=false,slow=0;
+  a.on(document,'keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.startsWith('Arrow'))e.preventDefault()});
+  a.on(document,'keyup',e=>keys[e.key.toLowerCase()]=false);
+  a.on(a.ar,'pointermove',e=>{const r=a.ar.getBoundingClientRect();if(e.buttons)px=(e.clientX-r.left)/r.width*100});
+  const drop=power=>{const el=a.add(power?'power':'fall',power||'');const x=rnd(5,95);el.style.left=x+'%';items.push({el,x,y:-24,power})};
+  a.loop(dt=>{
+    t+=dt;spawn+=dt;gift+=dt;slow-=dt;
+    if(keys.a||keys.arrowleft)px-=1.3*dt;if(keys.d||keys.arrowright)px+=1.3*dt;
+    px=Math.max(5,Math.min(95,px));p.style.left=px+'%';p.style.outline=shield?'4px solid #ffc857':'none';
+    if(spawn>Math.max(14,36-t/150)){spawn=0;drop()}
+    if(gift>360){gift=0;drop(['🛡️','⏳','💣'][Math.floor(Math.random()*3)])}
+    const speed=Math.min(7,3+t/900)*(slow>0?.4:1),w=a.ar.clientWidth;
+    for(let i=items.length-1;i>=0;i--){
+      const o=items[i];o.y+=speed*dt;o.el.style.top=o.y+'px';
+      const touch=Math.abs((o.x-px)/100*w)<27&&o.y+20>210&&o.y<244;
+      if(!touch&&o.y<=a.ar.clientHeight)continue;
+      o.el.remove();items.splice(i,1);
+      if(!touch)continue;
+      if(o.power==='🛡️')shield=true;
+      else if(o.power==='⏳')slow=300;
+      else if(o.power==='💣'){items.splice(0).forEach(q=>q.el.remove());break}
+      else if(shield)shield=false;
+      else return a.end(Math.floor(t/6),'Oyun bitti! Skorun: '+Math.floor(t/6));
+    }
+    a.text('SKOR: '+Math.floor(t/6)+(shield?' 🛡️':'')+(slow>0?' ⏳':''));
+  });
+}},
+balloon:{name:'🎈 Balon Patlatma',hint:'Balonun üstündeki harfe klavyeden bas (telefonda balona dokun). 3 balon kaçarsa oyun biter.',run(a){
+  const list=[],abc='ABCDEFGHJKLMNPRSTUVYZ';let score=0,lives=3,spawn=99;
+  const pop=b=>{list.splice(list.indexOf(b),1);b.el.remove();score++};
+  a.on(document,'keydown',e=>{if(e.repeat||e.key.length!==1)return;e.preventDefault();const b=list.find(b=>b.ch===e.key.toUpperCase());if(b)pop(b);else score=Math.max(0,score-1)});
+  a.loop(dt=>{
+    spawn+=dt;
+    if(spawn>Math.max(28,80-score)){spawn=0;const free=[...abc].filter(c=>!list.some(b=>b.ch===c));const ch=free[Math.floor(Math.random()*free.length)];
+      const el=a.add('balloon',ch),b={el,ch,y:-55};el.style.left=rnd(3,85)+'%';el.style.background=`hsl(${rnd(0,360)} 70% 55%)`;el.onpointerdown=()=>pop(b);list.push(b)}
+    for(const b of [...list]){b.y+=Math.min(3,.9+score*.03)*dt;b.el.style.bottom=b.y+'px';if(b.y>a.ar.clientHeight){list.splice(list.indexOf(b),1);b.el.remove();lives--}}
+    a.text('SKOR: '+score+' · '+'❤️'.repeat(Math.max(0,lives)));
+    if(lives<=0)a.end(score,'Oyun bitti! Skorun: '+score);
+  });
+}},
+memory:{name:'🧠 Hafıza Sırası',hint:'Yanan renklerin sırasını aklında tut ve aynı sırayla bas (veya 1-4 tuşları).',run(a){
+  const seq=[],box=a.add('pads');let i=0,turn=false;
+  const pads=['#ff69b4','#45e0df','#9b7bff','#ffc857'].map((c,n)=>{const b=document.createElement('button');b.style.background=c;b.textContent=n+1;b.onclick=()=>press(n);box.appendChild(b);return b});
+  const flash=n=>{pads[n].classList.add('lit');a.after(300,()=>pads[n].classList.remove('lit'))};
+  function next(){turn=false;seq.push(Math.floor(Math.random()*4));a.text('TUR: '+seq.length+' · İzle');seq.forEach((n,k)=>a.after(500+k*550,()=>flash(n)));a.after(500+seq.length*550,()=>{turn=true;i=0;a.text('TUR: '+seq.length+' · Sıra sende')})}
+  function press(n){if(!turn)return;flash(n);if(n!==seq[i]){const s=seq.length-1;return a.end(s,'Yanlış renk! Skorun: '+s)}if(++i===seq.length){turn=false;a.after(500,next)}}
+  a.on(document,'keydown',e=>{if(!e.repeat&&'1234'.includes(e.key))press(e.key-1)});next();
+}},
+target:{name:'🎯 Hedef Avı',hint:'30 saniyede olabildiğince çok hedef vur. Hedefler gittikçe küçülür, ıskalamak puan götürür.',run(a){
+  let score=0,left=30;const el=a.add('target','🎯');
+  const draw=()=>a.text('SÜRE: '+left+' · SKOR: '+score);
+  const move=()=>{const s=Math.max(28,64-score*1.5);Object.assign(el.style,{width:s+'px',height:s+'px',fontSize:s*.8+'px',left:rnd(0,a.ar.clientWidth-s)+'px',top:rnd(35,a.ar.clientHeight-s)+'px'})};
+  a.on(a.ar,'pointerdown',e=>{if(e.target===el){score++;move()}else score=Math.max(0,score-1);draw()});
+  const tick=()=>a.after(1000,()=>{left--;draw();left?tick():a.end(score,'Süre doldu! Skorun: '+score)});
+  move();draw();tick();
+}}
+};
 </script>
 </body>
 </html>
